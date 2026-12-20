@@ -238,9 +238,9 @@ export function ArticlesPage() {
         </div>
       ) : null}
 
-      <div className="stack-16">
+      <div className="plain-list">
         {visibleArticles.map((article) => (
-          <article className="article-list-card stack-12" key={article.id}>
+          <article className="article-list-card plain-list-item" key={article.id}>
             <div className="stack-12">
               <h3>
                 <Link to={`/articles/${article.slug}`}>{article.title}</Link>
@@ -251,18 +251,19 @@ export function ArticlesPage() {
                 {' · '}
                 {readingTimeLabel(article.readingTimeMinutes)}
               </p>
-              <div className="row">
-                {article.category ? (
-                  <Link className="static-tag" to={`/articles?category=${article.category.slug}`}>
-                    {article.category.name}
-                  </Link>
-                ) : null}
-                {article.tags.map((tag) => (
-                  <Link className="static-tag" key={tag.id} to={`/articles?tag=${tag.slug}`}>
-                    {tag.name}
-                  </Link>
-                ))}
-              </div>
+              {article.category || article.tags.length > 0 ? (
+                <p className="meta">
+                  {article.category ? (
+                    <Link to={`/articles?category=${article.category.slug}`}>{article.category.name}</Link>
+                  ) : null}
+                  {article.tags.map((tag, index) => (
+                    <span key={tag.id}>
+                      {article.category || index > 0 ? ' · ' : null}
+                      <Link to={`/articles?tag=${tag.slug}`}>{tag.name}</Link>
+                    </span>
+                  ))}
+                </p>
+              ) : null}
             </div>
             {article.coverUrl ? <img className="cover-thumb" src={article.coverUrl} alt="" /> : null}
           </article>

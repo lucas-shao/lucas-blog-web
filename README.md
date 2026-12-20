@@ -2,6 +2,8 @@
 
 `卢卡斯少` 个人博客与产品作品集的 React 前端。公开站点覆盖首页、文章、作品、关于与 404；创作者后台覆盖登录、文章、作品、分类标签和站点资料。
 
+公开站默认头像为 `public/avatar.jpg`。当后台 `avatarUrl` 为空时展示该像素风原图；管理员仍可在 `/admin/settings` 覆盖头像。公开页的社交与联系模块由 `src/config/features.ts` 中的 `PUBLIC_SHOW_SOCIAL_LINKS` 控制，当前默认关闭，后台编辑能力保持不变。
+
 后端仓库：[lucas-shao/lucas-blog-server](https://github.com/lucas-shao/lucas-blog-server)  
 接口契约：[`docs/api-contract-v1.0.md`](docs/api-contract-v1.0.md)
 

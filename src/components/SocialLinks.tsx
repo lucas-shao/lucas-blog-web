@@ -1,7 +1,11 @@
 import type { SocialLink } from '../api/types';
+import { PUBLIC_SHOW_SOCIAL_LINKS } from '../config/features';
 import { CopyButton } from './CopyButton';
 
 export function SocialLinks({ links }: { links: SocialLink[] }) {
+  if (!PUBLIC_SHOW_SOCIAL_LINKS) {
+    return null;
+  }
   const visible = links.filter((link) => link.isVisible).sort((a, b) => a.sortOrder - b.sortOrder);
   if (visible.length === 0) {
     return null;
