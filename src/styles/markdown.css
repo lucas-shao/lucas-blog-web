@@ -1,0 +1,178 @@
+.markdown-body {
+  color: var(--color-text);
+  font-size: var(--font-body-mobile);
+  line-height: var(--font-body-line);
+  overflow-wrap: anywhere;
+}
+
+.markdown-body > :first-child { margin-top: 0; }
+.markdown-body > :last-child { margin-bottom: 0; }
+
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  scroll-margin-top: 16px;
+}
+
+.markdown-body h2 {
+  font-size: var(--font-h2-mobile);
+  line-height: var(--font-h2-line);
+  margin: var(--space-8) 0 var(--space-4);
+}
+
+.markdown-body h3 {
+  font-size: var(--font-h3-mobile);
+  line-height: var(--font-h3-line);
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.markdown-body h4 {
+  font-size: var(--font-h4-mobile);
+  margin: var(--space-6) 0 var(--space-2);
+}
+
+.markdown-body p {
+  margin: 0 0 var(--space-4);
+}
+
+.markdown-body a {
+  text-decoration: underline;
+}
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: var(--space-4) 0;
+  padding-left: var(--space-6);
+}
+
+.markdown-body li + li {
+  margin-top: var(--space-2);
+}
+
+.markdown-body blockquote {
+  margin: var(--space-6) 0;
+  padding: var(--space-4);
+  background: var(--color-subtle);
+  border-left: var(--size-rule) solid var(--color-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  color: var(--color-secondary);
+}
+
+.markdown-body hr {
+  border: 0;
+  border-top: var(--size-hair) solid var(--color-divider);
+  margin: var(--space-8) 0;
+}
+
+.markdown-body :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: var(--font-code-mobile);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-sm);
+  white-space: break-spaces;
+  overflow-wrap: anywhere;
+}
+
+.code-block {
+  margin: var(--space-6) 0;
+  border: var(--size-hair) solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-code-bg);
+}
+
+.code-toolbar {
+  min-height: var(--size-touch);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-meta-mobile);
+}
+
+.code-block pre {
+  margin: 0;
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--font-code-mobile);
+  line-height: var(--font-code-line);
+}
+
+.table-wrap {
+  margin: var(--space-6) 0;
+  overflow-x: auto;
+}
+
+.table-hint {
+  font-size: var(--font-meta-mobile);
+  color: var(--color-muted);
+  min-height: 1.5em;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.markdown-body th,
+.markdown-body td {
+  border: var(--size-hair) solid var(--color-border);
+  padding: var(--space-3) var(--space-4);
+  min-width: var(--size-field);
+  text-align: left;
+}
+
+.markdown-body th {
+  background: var(--color-subtle);
+  font-weight: var(--font-action-weight);
+}
+
+.markdown-figure {
+  margin: var(--space-6) 0;
+}
+
+.markdown-figure img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
+  cursor: zoom-in;
+}
+
+.markdown-figure figcaption {
+  margin-top: var(--space-2);
+  text-align: center;
+  color: var(--color-muted);
+  font-size: var(--font-meta-mobile);
+}
+
+.hljs-keyword, .hljs-selector-tag, .hljs-literal { color: var(--color-syntax-keyword); }
+.hljs-string, .hljs-attr { color: var(--color-syntax-string); }
+.hljs-number { color: var(--color-syntax-number); }
+.hljs-comment { color: var(--color-syntax-comment); }
+.hljs-title, .hljs-section, .hljs-function { color: var(--color-syntax-function); }
+.hljs-variable, .hljs-template-variable { color: var(--color-syntax-variable); }
+.hljs-punctuation { color: var(--color-syntax-punctuation); }
+.hljs-tag { color: var(--color-syntax-tag); }
+.hljs-attribute { color: var(--color-syntax-attr); }
+
+@media (min-width: 768px) {
+  .markdown-body { font-size: var(--font-body-desktop); }
+  .markdown-body h2 {
+    font-size: var(--font-h2-desktop);
+    margin-top: var(--space-10);
+    scroll-margin-top: 80px;
+  }
+  .markdown-body h3 {
+    font-size: var(--font-h3-desktop);
+    margin-top: var(--space-8);
+    scroll-margin-top: 80px;
+  }
+  .markdown-body p { margin-bottom: var(--space-5); }
+  .markdown-body :not(pre) > code,
+  .code-block pre { font-size: var(--font-code-desktop); }
+}
