@@ -4,7 +4,7 @@ import type { ProfileWriteRequest, SiteProfile, SocialPlatform } from '../api/ty
 import { MarkdownView } from '../components/MarkdownView';
 import { useProfile } from '../context/ProfileContext';
 import { useToast } from '../context/ToastContext';
-import { brandFullName } from '../lib/seo';
+import { resolveBrandName } from '../lib/brand';
 
 function toForm(profile: SiteProfile): ProfileWriteRequest {
   return {
@@ -105,7 +105,7 @@ export function SettingsAdminPage() {
           保存
         </button>
       </div>
-      <p className="hint">品牌全称预览：{brandFullName(form.siteName, form.displayName)}</p>
+      <p className="hint">品牌预览：{resolveBrandName(form.siteName, form.displayName)}</p>
       <label className="field">
         <span>英文名 siteName</span>
         <input value={form.siteName} maxLength={80} onChange={(e) => setForm({ ...form, siteName: e.target.value })} />

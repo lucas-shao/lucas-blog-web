@@ -1,7 +1,7 @@
 import { useEffect, useId, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { currentYearInShanghai } from '../lib/datetime';
-import { brandFullName } from '../lib/seo';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 import { useProfile } from '../context/ProfileContext';
 
 const NAV = [
@@ -16,8 +16,7 @@ export function PublicLayout() {
   const location = useLocation();
   const [open, setOpen] = useState(false);
   const menuId = useId();
-  const siteName = profile?.siteName ?? 'lucas.shao';
-  const displayName = profile?.displayName ?? '卢卡斯少';
+  const brandName = resolveBrandNameFromProfile(profile);
 
   useEffect(() => {
     setOpen(false);
@@ -44,7 +43,7 @@ export function PublicLayout() {
       <header className="site-header">
         <div className="site-header-inner">
           <NavLink to="/" className="brand-mark">
-            {siteName}
+            {brandName}
           </NavLink>
           <nav className="nav-desktop" aria-label="主导航">
             {NAV.map((item) => (
@@ -83,7 +82,7 @@ export function PublicLayout() {
       <footer className="site-footer">
         <div className="site-footer-inner">
           <span>
-            © {currentYearInShanghai()} {brandFullName(siteName, displayName)}
+            © {currentYearInShanghai()} {brandName}
           </span>
         </div>
       </footer>

@@ -66,6 +66,4 @@ export function applySeo(input: SeoInput): void {
   }
 }
 
-export function brandFullName(siteName = 'lucas.shao', displayName = '卢卡斯少'): string {
-  return `${siteName} / ${displayName}`;
-}
+export { BRAND_NAME, resolveBrandName, resolveBrandNameFromProfile } from './brand';

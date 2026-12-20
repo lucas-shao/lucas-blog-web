@@ -5,6 +5,7 @@ import type { ArticleListItem, CategoryPublic, ProjectPublic, TagPublic } from '
 import { Pagination } from '../components/Pagination';
 import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 import { formatPublicDate, readingTimeLabel } from '../lib/datetime';
 import {
   activeFilterCount,
@@ -30,8 +31,8 @@ export function ArticlesPage() {
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   useSeo({
-    title: `文章 | ${profile?.siteName ?? 'lucas.shao'}`,
-    description: profile?.seoDescription ?? '阅读 lucas.shao 的产品实战文章。',
+    title: `文章 | ${resolveBrandNameFromProfile(profile)}`,
+    description: profile?.seoDescription ?? '阅读卢卡斯少的产品实战文章。',
     canonicalPath: '/articles',
   });
 

@@ -3,7 +3,7 @@ import { useSeo } from '../hooks/useSeo';
 
 export function NotFoundPage() {
   useSeo({
-    title: '页面不存在 | lucas.shao',
+    title: '页面不存在 | 卢卡斯少',
     description: '页面不存在或已下线',
     canonicalPath: '/404',
     noindex: true,

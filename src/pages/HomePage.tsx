@@ -5,11 +5,11 @@ import type { ArticleListItem, ProjectPublic } from '../api/types';
 import { Avatar } from '../components/Avatar';
 import { ProjectCard } from '../components/ProjectCard';
 import { SocialLinks } from '../components/SocialLinks';
-import { useProfile } from '../context/ProfileContext';
+import { DEFAULT_PROFILE_FALLBACK, useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
 import { formatPublicDate, readingTimeLabel } from '../lib/datetime';
 import { backfillFeatured } from '../lib/featured';
-import { brandFullName } from '../lib/seo';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 
 export function HomePage() {
   const { profile, loading: profileLoading, error: profileError, reload } = useProfile();
@@ -20,12 +20,11 @@ export function HomePage() {
   const [articleLoading, setArticleLoading] = useState(true);
   const [projectLoading, setProjectLoading] = useState(true);
 
-  const siteName = profile?.siteName ?? 'lucas.shao';
-  const displayName = profile?.displayName ?? '卢卡斯少';
-  const tagline = profile?.tagline ?? '一人公司 × AI 产品实战，记录从想法到上线的全过程。';
+  const brandName = resolveBrandNameFromProfile(profile);
+  const tagline = profile?.tagline ?? DEFAULT_PROFILE_FALLBACK.tagline;
 
   useSeo({
-    title: `${brandFullName(siteName, displayName)} · ${tagline}`,
+    title: `${brandName} · ${tagline}`,
     description: profile?.seoDescription ?? tagline,
     canonicalPath: '/',
   });
@@ -76,9 +75,9 @@ export function HomePage() {
       <section className="home-intro">
         <Avatar src={profile?.avatarUrl} size="lg" />
         <div className="stack-12">
-          <h1 className="hero-name">{brandFullName(siteName, displayName)}</h1>
+          <h1 className="hero-name">{brandName}</h1>
           <p className="tagline">{tagline}</p>
-          <p className="secondary">{profile?.bio ?? '独立开发者，持续用 AI 打造真实产品，并公开记录实践过程。'}</p>
+          <p className="secondary">{profile?.bio ?? DEFAULT_PROFILE_FALLBACK.bio}</p>
           {profileError ? (
             <div className="alert alert-warning" role="alert">
               资料加载失败

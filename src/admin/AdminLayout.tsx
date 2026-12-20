@@ -16,8 +16,8 @@ export function AdminLayout() {
   const [open, setOpen] = useState(false);
 
   useSeo({
-    title: '管理后台 | lucas.shao',
-    description: 'lucas.shao 创作者后台',
+    title: '管理后台 | 卢卡斯少',
+    description: '卢卡斯少创作者后台',
     canonicalPath: '/admin/articles',
     noindex: true,
   });
@@ -30,7 +30,7 @@ export function AdminLayout() {
       <div className="admin-frame">
         <aside className="admin-sidebar">
           <NavLink to="/" className="brand-mark">
-            lucas.shao
+            卢卡斯少
           </NavLink>
           <nav className="stack-12" aria-label="后台导航" style={{ marginTop: 24 }}>
             {LINKS.map((link) => (

@@ -11,6 +11,7 @@ import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
 import { formatPublicDate, isUpdatedAfterPublish, readingTimeLabel } from '../lib/datetime';
 import { extractToc } from '../lib/markdown';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 import { absoluteUrl } from '../lib/seo';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -30,10 +31,10 @@ export function ArticleDetailPage() {
 
   useSeo({
     title: notFound
-      ? '页面不存在 | lucas.shao'
+      ? '页面不存在 | 卢卡斯少'
       : article
-        ? `${article.title} | ${profile?.siteName ?? 'lucas.shao'}`
-        : `文章 | ${profile?.siteName ?? 'lucas.shao'}`,
+        ? `${article.title} | ${resolveBrandNameFromProfile(profile)}`
+        : `文章 | ${resolveBrandNameFromProfile(profile)}`,
     description: notFound ? '页面不存在或已下线' : (article?.summary ?? profile?.seoDescription ?? ''),
     canonicalPath: notFound ? '/404' : `/articles/${slug}`,
     image: article?.coverUrl,
@@ -118,7 +119,7 @@ export function ArticleDetailPage() {
           {titleExpanded ? '收起标题' : '展开标题'}
         </button>
         <p className="meta">
-          {profile?.siteName ?? 'lucas.shao'}
+          {resolveBrandNameFromProfile(profile)}
           {' · '}
           <time dateTime={article.publishedAt}>{formatPublicDate(article.publishedAt)}</time>
           {' · '}
@@ -217,7 +218,7 @@ export function ArticleDetailPage() {
               <Avatar src={profile.avatarUrl} size="sm" />
               <div>
                 <h2 className="tagline">
-                  {profile.siteName} / {profile.displayName}
+                  {resolveBrandNameFromProfile(profile)}
                 </h2>
                 <p className="secondary">{profile.bio}</p>
               </div>

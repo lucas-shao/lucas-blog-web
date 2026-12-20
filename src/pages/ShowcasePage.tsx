@@ -5,6 +5,7 @@ import type { ProjectPublic } from '../api/types';
 import { ProjectCard } from '../components/ProjectCard';
 import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 
 export function ShowcasePage() {
   const { profile } = useProfile();
@@ -16,8 +17,8 @@ export function ShowcasePage() {
   const [highlight, setHighlight] = useState<string>('');
 
   useSeo({
-    title: `作品 | ${profile?.siteName ?? 'lucas.shao'}`,
-    description: profile?.seoDescription ?? '查看 lucas.shao 正在打造的产品。',
+    title: `作品 | ${resolveBrandNameFromProfile(profile)}`,
+    description: profile?.seoDescription ?? '查看卢卡斯少正在打造的产品。',
     canonicalPath: '/showcase',
   });
 

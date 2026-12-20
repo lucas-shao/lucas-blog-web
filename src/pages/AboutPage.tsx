@@ -4,16 +4,15 @@ import { MarkdownView } from '../components/MarkdownView';
 import { SocialLinks } from '../components/SocialLinks';
 import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
-import { brandFullName } from '../lib/seo';
+import { resolveBrandNameFromProfile } from '../lib/brand';
 
 export function AboutPage() {
   const { profile, loading, error, reload } = useProfile();
-  const siteName = profile?.siteName ?? 'lucas.shao';
-  const displayName = profile?.displayName ?? '卢卡斯少';
+  const brandName = resolveBrandNameFromProfile(profile);
 
   useSeo({
-    title: `关于 | ${siteName}`,
-    description: profile?.seoDescription ?? '了解 lucas.shao / 卢卡斯少。',
+    title: `关于 | ${brandName}`,
+    description: profile?.seoDescription ?? '了解卢卡斯少。',
     canonicalPath: '/about',
   });
 
@@ -22,7 +21,7 @@ export function AboutPage() {
       <div className="row">
         <Avatar src={profile?.avatarUrl} size="about" />
         <div>
-          <h1 className="page-title">{brandFullName(siteName, displayName)}</h1>
+          <h1 className="page-title">{brandName}</h1>
           <p className="tagline">{profile?.tagline}</p>
         </div>
       </div>

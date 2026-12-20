@@ -1,6 +1,6 @@
 # lucas-blog-web
 
-`lucas.shao / 卢卡斯少` 个人博客与产品作品集的 React 前端。公开站点覆盖首页、文章、作品、关于与 404；创作者后台覆盖登录、文章、作品、分类标签和站点资料。
+`卢卡斯少` 个人博客与产品作品集的 React 前端。公开站点覆盖首页、文章、作品、关于与 404；创作者后台覆盖登录、文章、作品、分类标签和站点资料。
 
 后端仓库：[lucas-shao/lucas-blog-server](https://github.com/lucas-shao/lucas-blog-server)  
 接口契约：[`docs/api-contract-v1.0.md`](docs/api-contract-v1.0.md)
@@ -55,7 +55,7 @@ npm run build
 
 将 `dist/` 交给静态托管，并把前端路由回退到 `index.html`。生产环境建议同源反向代理 `/api` 与 `/uploads` 到 Spring Boot。
 
-`public/robots.txt` 禁止收录 `/admin`。默认分享图为 `public/og-default.png`（1200×630），文案固定为 `lucas.shao` 与 `卢卡斯少`。
+`public/robots.txt` 禁止收录 `/admin`。默认分享图为 `public/og-default.png`（1200×630），文案固定为 `卢卡斯少`。公开界面品牌名统一为「卢卡斯少」；`lucas-shao` 仅保留在 GitHub 账号与仓库等技术标识中。
 
 ## 设计与需求文档
 

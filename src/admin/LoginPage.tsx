@@ -19,8 +19,8 @@ export function LoginPage() {
   const [lockSeconds, setLockSeconds] = useState(0);
 
   useSeo({
-    title: '管理员登录 | lucas.shao',
-    description: 'lucas.shao 创作者后台登录',
+    title: '管理员登录 | 卢卡斯少',
+    description: '卢卡斯少创作者后台登录',
     canonicalPath: '/admin/login',
     noindex: true,
   });
