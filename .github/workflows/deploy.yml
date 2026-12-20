@@ -1,0 +1,68 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-lightsail-web
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Deploy web to Lightsail over SSH
+        env:
+          LIGHTSAIL_HOST: ${{ secrets.LIGHTSAIL_HOST }}
+          LIGHTSAIL_USER: ${{ secrets.LIGHTSAIL_USER }}
+          LIGHTSAIL_SSH_KEY: ${{ secrets.LIGHTSAIL_SSH_KEY }}
+          SSH_KEY_FILE: ${{ runner.temp }}/lightsail_ssh_key
+        run: |
+          set -euo pipefail
+
+          cleanup() {
+            rm -f "${SSH_KEY_FILE}"
+          }
+          trap cleanup EXIT
+
+          if [[ -z "${LIGHTSAIL_HOST}" || -z "${LIGHTSAIL_USER}" || -z "${LIGHTSAIL_SSH_KEY}" ]]; then
+            echo "Missing required secrets: LIGHTSAIL_HOST, LIGHTSAIL_USER, and LIGHTSAIL_SSH_KEY must all be set."
+            exit 1
+          fi
+
+          umask 077
+          # GitHub secrets often omit a trailing newline; OpenSSH requires one.
+          printf '%s\n' "${LIGHTSAIL_SSH_KEY}" > "${SSH_KEY_FILE}"
+          chmod 600 "${SSH_KEY_FILE}"
+
+          ssh -i "${SSH_KEY_FILE}" \
+            -o BatchMode=yes \
+            -o StrictHostKeyChecking=accept-new \
+            -o ServerAliveInterval=30 \
+            -o ServerAliveCountMax=40 \
+            "${LIGHTSAIL_USER}@${LIGHTSAIL_HOST}" \
+            'bash /home/ubuntu/lucas-blog-server/deploy/aws/update.sh --target web'
+
+      - name: Clean up SSH key
+        if: always()
+        env:
+          SSH_KEY_FILE: ${{ runner.temp }}/lightsail_ssh_key
+        run: rm -f "${SSH_KEY_FILE}"
