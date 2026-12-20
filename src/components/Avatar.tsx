@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { isPixelAvatarSrc, resolveAvatarSrc } from '../lib/avatar';
 
 interface AvatarProps {
   src?: string | null;
@@ -6,19 +7,33 @@ interface AvatarProps {
 }
 
 export function Avatar({ src, size = 'lg' }: AvatarProps) {
+  const resolvedSrc = resolveAvatarSrc(src);
   const [failed, setFailed] = useState(false);
-  const className = `avatar avatar-${size}`;
-  if (!src || failed) {
+
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
+
+  const className = [
+    'avatar',
+    `avatar-${size}`,
+    isPixelAvatarSrc(resolvedSrc) ? 'avatar-pixelated' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
+  if (failed) {
     return (
-      <span className={className} aria-hidden="true">
-        l
+      <span className={`${className} avatar-fallback`} aria-hidden="true">
+        卢
       </span>
     );
   }
+
   return (
     <img
       className={className}
-      src={src}
+      src={resolvedSrc}
       alt=""
       onError={() => setFailed(true)}
     />

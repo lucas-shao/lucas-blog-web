@@ -3,6 +3,8 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { currentYearInShanghai } from '../lib/datetime';
 import { resolveBrandNameFromProfile } from '../lib/brand';
 import { useProfile } from '../context/ProfileContext';
+import { PUBLIC_SHOW_SOCIAL_LINKS } from '../config/features';
+import { SocialLinks } from './SocialLinks';
 
 const NAV = [
   { to: '/', label: '首页' },
@@ -84,6 +86,9 @@ export function PublicLayout() {
           <span>
             © {currentYearInShanghai()} {brandName}
           </span>
+          {PUBLIC_SHOW_SOCIAL_LINKS && profile?.socialLinks ? (
+            <SocialLinks links={profile.socialLinks} />
+          ) : null}
         </div>
       </footer>
     </div>

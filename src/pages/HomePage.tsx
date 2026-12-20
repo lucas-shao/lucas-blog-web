@@ -5,11 +5,13 @@ import type { ArticleListItem, ProjectPublic } from '../api/types';
 import { Avatar } from '../components/Avatar';
 import { ProjectCard } from '../components/ProjectCard';
 import { SocialLinks } from '../components/SocialLinks';
-import { DEFAULT_PROFILE_FALLBACK, useProfile } from '../context/ProfileContext';
+import { PUBLIC_SHOW_SOCIAL_LINKS } from '../config/features';
+import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
 import { formatPublicDate, readingTimeLabel } from '../lib/datetime';
 import { backfillFeatured } from '../lib/featured';
 import { resolveBrandNameFromProfile } from '../lib/brand';
+import { resolveTagline } from '../lib/profileCopy';
 
 export function HomePage() {
   const { profile, loading: profileLoading, error: profileError, reload } = useProfile();
@@ -21,7 +23,7 @@ export function HomePage() {
   const [projectLoading, setProjectLoading] = useState(true);
 
   const brandName = resolveBrandNameFromProfile(profile);
-  const tagline = profile?.tagline ?? DEFAULT_PROFILE_FALLBACK.tagline;
+  const tagline = resolveTagline(profile?.tagline);
 
   useSeo({
     title: `${brandName} · ${tagline}`,
@@ -71,13 +73,12 @@ export function HomePage() {
   }, []);
 
   return (
-    <div className="stack-24">
+    <div className="stack-32">
       <section className="home-intro">
         <Avatar src={profile?.avatarUrl} size="lg" />
-        <div className="stack-12">
+        <div className="home-intro-copy">
           <h1 className="hero-name">{brandName}</h1>
           <p className="tagline">{tagline}</p>
-          <p className="secondary">{profile?.bio ?? DEFAULT_PROFILE_FALLBACK.bio}</p>
           {profileError ? (
             <div className="alert alert-warning" role="alert">
               资料加载失败
@@ -87,14 +88,6 @@ export function HomePage() {
             </div>
           ) : null}
           {profileLoading ? <div className="skeleton" aria-hidden="true" /> : null}
-          <div className="row">
-            <Link className="btn btn-primary btn-lg" to="/articles">
-              阅读文章
-            </Link>
-            <Link className="btn btn-secondary btn-lg" to="/showcase">
-              查看作品
-            </Link>
-          </div>
         </div>
       </section>
 
@@ -111,15 +104,17 @@ export function HomePage() {
         <section className="section">
           <div className="section-head">
             <h2 className="section-title">精选文章</h2>
-            <Link to="/articles">全部文章 →</Link>
+            <Link className="section-more" to="/articles">
+              全部文章
+            </Link>
           </div>
-          <div className="stack-16">
+          <div className="plain-list">
             {articles.map((article) => (
-              <article className="card article-feature-card stack-12" key={article.id}>
+              <article className="plain-list-item" key={article.id}>
                 <h3>
                   <Link to={`/articles/${article.slug}`}>{article.title}</Link>
                 </h3>
-                <p className="secondary clamp-3">{article.summary}</p>
+                <p className="secondary clamp-2">{article.summary}</p>
                 <p className="meta">
                   <time dateTime={article.publishedAt}>{formatPublicDate(article.publishedAt)}</time>
                   {' · '}
@@ -150,20 +145,22 @@ export function HomePage() {
         <section className="section">
           <div className="section-head">
             <h2 className="section-title">精选作品</h2>
-            <Link to="/showcase">全部作品 →</Link>
+            <Link className="section-more" to="/showcase">
+              全部作品
+            </Link>
           </div>
-          <div className="project-grid">
+          <div className="plain-list">
             {projects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
+              <ProjectCard key={project.id} project={project} variant="plain" />
             ))}
           </div>
         </section>
       ) : null}
 
-      {profile?.socialLinks?.some((link) => link.isVisible) ? (
+      {PUBLIC_SHOW_SOCIAL_LINKS && profile?.socialLinks?.some((link) => link.isVisible) ? (
         <section className="section">
           <h2 className="section-title">社交与联系</h2>
-          <div style={{ marginTop: 16 }}>
+          <div className="section-body">
             <SocialLinks links={profile.socialLinks} />
           </div>
         </section>

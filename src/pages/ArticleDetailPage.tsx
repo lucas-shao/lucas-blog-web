@@ -7,11 +7,13 @@ import { CopyButton } from '../components/CopyButton';
 import { MarkdownView } from '../components/MarkdownView';
 import { ProjectCard } from '../components/ProjectCard';
 import { SocialLinks } from '../components/SocialLinks';
+import { PUBLIC_SHOW_SOCIAL_LINKS } from '../config/features';
 import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
 import { formatPublicDate, isUpdatedAfterPublish, readingTimeLabel } from '../lib/datetime';
 import { extractToc } from '../lib/markdown';
 import { resolveBrandNameFromProfile } from '../lib/brand';
+import { resolveBio } from '../lib/profileCopy';
 import { absoluteUrl } from '../lib/seo';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -213,17 +215,15 @@ export function ArticleDetailPage() {
         ) : null}
 
         {profile ? (
-          <section className="card stack-12" style={{ background: 'var(--color-subtle)' }}>
+          <section className="author-note">
             <div className="row">
               <Avatar src={profile.avatarUrl} size="sm" />
               <div>
-                <h2 className="tagline">
-                  {resolveBrandNameFromProfile(profile)}
-                </h2>
-                <p className="secondary">{profile.bio}</p>
+                <h2 className="author-note-name">{resolveBrandNameFromProfile(profile)}</h2>
+                <p className="secondary">{resolveBio(profile.bio)}</p>
               </div>
             </div>
-            <SocialLinks links={profile.socialLinks} />
+            {PUBLIC_SHOW_SOCIAL_LINKS ? <SocialLinks links={profile.socialLinks} /> : null}
           </section>
         ) : null}
 

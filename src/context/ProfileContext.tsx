@@ -10,12 +10,13 @@ import {
 import { getProfile } from '../api/publicApi';
 import type { SiteProfile } from '../api/types';
 import { BRAND_NAME } from '../lib/brand';
+import { DEFAULT_BIO, DEFAULT_TAGLINE } from '../lib/profileCopy';
 
 export const DEFAULT_PROFILE_FALLBACK = {
   siteName: BRAND_NAME,
   displayName: BRAND_NAME,
-  tagline: '一人公司 × AI 产品实战，记录从想法到上线的全过程。',
-  bio: '独立开发者，持续用 AI 打造真实产品，并公开记录实践过程。',
+  tagline: DEFAULT_TAGLINE,
+  bio: DEFAULT_BIO,
 } as const;
 
 interface ProfileContextValue {

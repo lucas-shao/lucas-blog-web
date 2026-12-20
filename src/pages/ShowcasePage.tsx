@@ -81,9 +81,14 @@ export function ShowcasePage() {
           </Link>
         </div>
       ) : (
-        <div className="project-grid">
+        <div className="plain-list">
           {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} highlight={highlight === project.slug} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              highlight={highlight === project.slug}
+              variant="plain"
+            />
           ))}
         </div>
       )}
