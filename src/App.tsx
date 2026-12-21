@@ -1,13 +1,15 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { PublicLayout } from './components/PublicLayout';
-import { AboutPage } from './pages/AboutPage';
-import { ArticleDetailPage } from './pages/ArticleDetailPage';
 import { ArticlesPage } from './pages/ArticlesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { ShowcasePage } from './pages/ShowcasePage';
 
+const AboutPage = lazy(() => import('./pages/AboutPage').then((mod) => ({ default: mod.AboutPage })));
+const ArticleDetailPage = lazy(() =>
+  import('./pages/ArticleDetailPage').then((mod) => ({ default: mod.ArticleDetailPage })),
+);
 const LoginPage = lazy(() => import('./admin/LoginPage').then((mod) => ({ default: mod.LoginPage })));
 const RequireAdmin = lazy(() =>
   import('./admin/RequireAdmin').then((mod) => ({ default: mod.RequireAdmin })),
@@ -29,7 +31,7 @@ const SettingsAdminPage = lazy(() =>
   import('./admin/SettingsAdminPage').then((mod) => ({ default: mod.SettingsAdminPage })),
 );
 
-function AdminFallback({ children }: { children: ReactNode }) {
+function RouteFallback({ children }: { children: ReactNode }) {
   return <Suspense fallback={<div role="status">加载中</div>}>{children}</Suspense>;
 }
 
@@ -39,82 +41,96 @@ const router = createBrowserRouter([
     children: [
       { path: '/', element: <HomePage /> },
       { path: '/articles', element: <ArticlesPage /> },
-      { path: '/articles/:slug', element: <ArticleDetailPage /> },
+      {
+        path: '/articles/:slug',
+        element: (
+          <RouteFallback>
+            <ArticleDetailPage />
+          </RouteFallback>
+        ),
+      },
       { path: '/showcase', element: <ShowcasePage /> },
-      { path: '/about', element: <AboutPage /> },
+      {
+        path: '/about',
+        element: (
+          <RouteFallback>
+            <AboutPage />
+          </RouteFallback>
+        ),
+      },
       { path: '/404', element: <NotFoundPage /> },
     ],
   },
   {
     path: '/admin/login',
     element: (
-      <AdminFallback>
+      <RouteFallback>
         <LoginPage />
-      </AdminFallback>
+      </RouteFallback>
     ),
   },
   {
     element: (
-      <AdminFallback>
+      <RouteFallback>
         <RequireAdmin />
-      </AdminFallback>
+      </RouteFallback>
     ),
     children: [
       {
         path: '/admin',
         element: (
-          <AdminFallback>
+          <RouteFallback>
             <AdminLayout />
-          </AdminFallback>
+          </RouteFallback>
         ),
         children: [
           { index: true, element: <Navigate to="articles" replace /> },
           {
             path: 'articles',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <ArticlesAdminPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
           {
             path: 'articles/new',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <ArticleEditorPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
           {
             path: 'articles/:id/edit',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <ArticleEditorPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
           {
             path: 'projects',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <ProjectsAdminPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
           {
             path: 'taxonomy',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <TaxonomyAdminPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
           {
             path: 'settings',
             element: (
-              <AdminFallback>
+              <RouteFallback>
                 <SettingsAdminPage />
-              </AdminFallback>
+              </RouteFallback>
             ),
           },
         ],

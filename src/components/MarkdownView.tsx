@@ -113,6 +113,7 @@ export function MarkdownView({ markdown }: MarkdownViewProps) {
                   src={safeSrc}
                   alt={alt ?? ''}
                   loading="lazy"
+                  decoding="async"
                   onClick={() => setLightbox({ src: safeSrc, alt: alt ?? '' })}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') {

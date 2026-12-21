@@ -68,7 +68,7 @@ const articleDetail = {
   title: '从想法到上线',
   slug: 'from-idea-to-launch',
   summary: '一篇示例文章',
-  coverUrl: null,
+  coverUrl: '/uploads/cover.png',
   isFeatured: true,
   publishedAt: '2026-12-20T00:00:00+08:00',
   updatedAt: '2026-12-20T00:00:00+08:00',
@@ -76,7 +76,7 @@ const articleDetail = {
   category: null,
   tags: [],
   projects: [],
-  contentMarkdown: '正文第一段。\n\n正文第二段。',
+  contentMarkdown: '正文第一段。\n\n![正文图](/uploads/inline.png)\n\n正文第二段。',
   createdAt: '2026-12-20T00:00:00+08:00',
   previousArticle: null,
   nextArticle: null,
@@ -172,7 +172,23 @@ describe('public UI redesign', () => {
     expect(await screen.findByRole('heading', { name: '卢卡斯少' })).toBeInTheDocument();
     const avatar = container.querySelector('img.avatar');
     expect(avatar).toHaveAttribute('src', '/avatar.jpg');
+    expect(avatar).toHaveAttribute('decoding', 'async');
     expect(avatar).toHaveClass('avatar-pixelated');
+    expect(container.querySelector('source')).toHaveAttribute('srcset', '/avatar.webp');
+  });
+
+  it('marks article cover and body images for async decoding', async () => {
+    stubPublicApi(placeholderProfile);
+    const { container } = renderPublic('/articles/from-idea-to-launch');
+    expect(await screen.findByRole('heading', { name: '从想法到上线' })).toBeInTheDocument();
+    const cover = container.querySelector('img.article-cover');
+    expect(cover).toHaveAttribute('src', '/uploads/cover.png');
+    expect(cover).toHaveAttribute('decoding', 'async');
+    expect(cover).toHaveAttribute('fetchpriority', 'high');
+    const bodyImage = container.querySelector('.markdown-figure img');
+    expect(bodyImage).toHaveAttribute('src', '/uploads/inline.png');
+    expect(bodyImage).toHaveAttribute('loading', 'lazy');
+    expect(bodyImage).toHaveAttribute('decoding', 'async');
   });
 
   it('replaces placeholder about copy with the default essay', async () => {

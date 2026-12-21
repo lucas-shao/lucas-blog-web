@@ -195,9 +195,11 @@ export function ArticleDetailPage() {
         <MarkdownView markdown={opening} />
         {article.coverUrl ? (
           <img
-            className="hide-on-mobile"
+            className="hide-on-mobile article-cover"
             src={article.coverUrl}
             alt=""
+            decoding="async"
+            fetchPriority="high"
             style={{ maxHeight: 240, objectFit: 'contain', width: '100%' }}
           />
         ) : null}

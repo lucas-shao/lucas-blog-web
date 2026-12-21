@@ -1,3 +1,4 @@
+import { preprocessUploadImage } from '../lib/imagePreprocess';
 import { apiRequest, fetchCsrfToken } from './client';
 import type {
   AdminMe,
@@ -213,9 +214,10 @@ export function updateAdminProfile(body: ProfileWriteRequest): Promise<SiteProfi
   });
 }
 
-export function uploadImage(file: File): Promise<UploadResult> {
+export async function uploadImage(file: File): Promise<UploadResult> {
+  const prepared = await preprocessUploadImage(file);
   const formData = new FormData();
-  formData.append('file', file);
+  formData.append('file', prepared);
   return apiRequest<UploadResult>('/admin/uploads/images', {
     method: 'POST',
     admin: true,
