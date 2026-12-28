@@ -16,10 +16,13 @@ export function ShowcasePage() {
   const [missing, setMissing] = useState(false);
   const [highlight, setHighlight] = useState<string>('');
 
+  const brandName = resolveBrandNameFromProfile(profile);
+
   useSeo({
-    title: `作品 | ${resolveBrandNameFromProfile(profile)}`,
+    title: `作品 | ${brandName}`,
     description: profile?.seoDescription ?? '查看卢卡斯少正在打造的产品。',
     canonicalPath: '/showcase',
+    siteName: brandName,
   });
 
   async function load() {
@@ -88,6 +91,7 @@ export function ShowcasePage() {
               project={project}
               highlight={highlight === project.slug}
               variant="plain"
+              headingLevel="h2"
             />
           ))}
         </div>

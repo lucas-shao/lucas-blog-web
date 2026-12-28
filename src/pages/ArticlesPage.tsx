@@ -30,10 +30,13 @@ export function ArticlesPage() {
   const [localQuery, setLocalQuery] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
 
+  const brandName = resolveBrandNameFromProfile(profile);
+
   useSeo({
-    title: `文章 | ${resolveBrandNameFromProfile(profile)}`,
+    title: `文章 | ${brandName}`,
     description: profile?.seoDescription ?? '阅读卢卡斯少的产品实战文章。',
     canonicalPath: '/articles',
+    siteName: brandName,
   });
 
   function updateFilters(next: Partial<typeof filters>, resetPage = false) {
@@ -242,9 +245,9 @@ export function ArticlesPage() {
         {visibleArticles.map((article) => (
           <article className="article-list-card plain-list-item" key={article.id}>
             <div className="stack-12">
-              <h3>
+              <h2>
                 <Link to={`/articles/${article.slug}`}>{article.title}</Link>
-              </h3>
+              </h2>
               <p className="secondary clamp-2">{article.summary}</p>
               <p className="meta">
                 <time dateTime={article.publishedAt}>{formatPublicDate(article.publishedAt)}</time>
@@ -265,7 +268,17 @@ export function ArticlesPage() {
                 </p>
               ) : null}
             </div>
-            {article.coverUrl ? <img className="cover-thumb" src={article.coverUrl} alt="" /> : null}
+            {article.coverUrl ? (
+              <img
+                className="cover-thumb"
+                src={article.coverUrl}
+                alt={`${article.title} 封面`}
+                width={160}
+                height={96}
+                loading="lazy"
+                decoding="async"
+              />
+            ) : null}
           </article>
         ))}
       </div>

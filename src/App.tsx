@@ -1,11 +1,15 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
 import { PublicLayout } from './components/PublicLayout';
-import { ArticlesPage } from './pages/ArticlesPage';
 import { HomePage } from './pages/HomePage';
 import { NotFoundPage } from './pages/NotFoundPage';
-import { ShowcasePage } from './pages/ShowcasePage';
 
+const ArticlesPage = lazy(() =>
+  import('./pages/ArticlesPage').then((mod) => ({ default: mod.ArticlesPage })),
+);
+const ShowcasePage = lazy(() =>
+  import('./pages/ShowcasePage').then((mod) => ({ default: mod.ShowcasePage })),
+);
 const AboutPage = lazy(() => import('./pages/AboutPage').then((mod) => ({ default: mod.AboutPage })));
 const ArticleDetailPage = lazy(() =>
   import('./pages/ArticleDetailPage').then((mod) => ({ default: mod.ArticleDetailPage })),
@@ -40,7 +44,14 @@ const router = createBrowserRouter([
     element: <PublicLayout />,
     children: [
       { path: '/', element: <HomePage /> },
-      { path: '/articles', element: <ArticlesPage /> },
+      {
+        path: '/articles',
+        element: (
+          <RouteFallback>
+            <ArticlesPage />
+          </RouteFallback>
+        ),
+      },
       {
         path: '/articles/:slug',
         element: (
@@ -49,7 +60,14 @@ const router = createBrowserRouter([
           </RouteFallback>
         ),
       },
-      { path: '/showcase', element: <ShowcasePage /> },
+      {
+        path: '/showcase',
+        element: (
+          <RouteFallback>
+            <ShowcasePage />
+          </RouteFallback>
+        ),
+      },
       {
         path: '/about',
         element: (

@@ -14,7 +14,7 @@ import { formatPublicDate, isUpdatedAfterPublish, readingTimeLabel } from '../li
 import { extractToc } from '../lib/markdown';
 import { resolveBrandNameFromProfile } from '../lib/brand';
 import { resolveBio } from '../lib/profileCopy';
-import { absoluteUrl } from '../lib/seo';
+import { absoluteUrl, blogPostingJsonLd, breadcrumbJsonLd, PERSON_ALTERNATE_NAME } from '../lib/seo';
 import { NotFoundPage } from './NotFoundPage';
 
 export function ArticleDetailPage() {
@@ -31,17 +31,45 @@ export function ArticleDetailPage() {
 
   const toc = useMemo(() => extractToc(article?.contentMarkdown ?? ''), [article?.contentMarkdown]);
 
+  const brandName = resolveBrandNameFromProfile(profile);
+
   useSeo({
     title: notFound
       ? '页面不存在 | 卢卡斯少'
       : article
-        ? `${article.title} | ${resolveBrandNameFromProfile(profile)}`
-        : `文章 | ${resolveBrandNameFromProfile(profile)}`,
+        ? `${article.title} | ${brandName}`
+        : `文章 | ${brandName}`,
     description: notFound ? '页面不存在或已下线' : (article?.summary ?? profile?.seoDescription ?? ''),
     canonicalPath: notFound ? '/404' : `/articles/${slug}`,
     image: article?.coverUrl,
-    type: 'article',
+    type: notFound ? 'website' : 'article',
     noindex: notFound,
+    siteName: brandName,
+    article:
+      !notFound && article
+        ? {
+            publishedTime: article.publishedAt,
+            modifiedTime: article.updatedAt,
+            author: PERSON_ALTERNATE_NAME,
+            tags: article.tags.map((tag) => tag.name),
+          }
+        : null,
+    jsonLd:
+      !notFound && article
+        ? [
+            blogPostingJsonLd({
+              title: article.title,
+              description: article.summary,
+              slug: article.slug,
+              image: article.coverUrl,
+              datePublished: article.publishedAt,
+              dateModified: article.updatedAt,
+              tags: article.tags.map((tag) => tag.name),
+              authorName: brandName,
+            }),
+            breadcrumbJsonLd(article.title, article.slug),
+          ]
+        : null,
   });
 
   useEffect(() => {
@@ -109,6 +137,13 @@ export function ArticleDetailPage() {
   return (
     <article className={`article-layout${toc.length > 0 ? ' has-toc' : ''}`}>
       <div className="reading-width stack-16">
+        <nav className="breadcrumb" aria-label="面包屑">
+          <Link to="/">首页</Link>
+          <span aria-hidden="true">/</span>
+          <Link to="/articles">文章</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{article.title}</span>
+        </nav>
         <p className="hide-on-mobile">
           <Link to="/articles">返回文章列表</Link>
         </p>
@@ -197,10 +232,12 @@ export function ArticleDetailPage() {
           <img
             className="hide-on-mobile article-cover"
             src={article.coverUrl}
-            alt=""
+            alt={article.title}
+            width={1200}
+            height={630}
             decoding="async"
             fetchPriority="high"
-            style={{ maxHeight: 240, objectFit: 'contain', width: '100%' }}
+            style={{ maxHeight: 240, objectFit: 'contain', width: '100%', height: 'auto' }}
           />
         ) : null}
         {rest ? <MarkdownView markdown={rest} /> : null}

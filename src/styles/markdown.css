@@ -135,9 +135,14 @@
   margin: var(--space-6) 0;
 }
 
+/* CLS safeguard: keep the image's intrinsic ratio. Markdown rarely includes
+   width/height, so we avoid a forced 16:9 box that would crop or distort photos.
+   max-width + height:auto reserves layout from the decoded intrinsic size once
+   known; explicit width/height attributes are applied when the source provides them. */
 .markdown-figure img {
   display: block;
   max-width: 100%;
+  width: auto;
   height: auto;
   border-radius: var(--radius-md);
   cursor: zoom-in;
