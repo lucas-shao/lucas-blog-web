@@ -12,6 +12,7 @@ import { formatPublicDate, readingTimeLabel } from '../lib/datetime';
 import { backfillFeatured } from '../lib/featured';
 import { resolveBrandNameFromProfile } from '../lib/brand';
 import { resolveTagline } from '../lib/profileCopy';
+import { collectSameAs, personJsonLd, websiteJsonLd } from '../lib/seo';
 
 export function HomePage() {
   const { profile, loading: profileLoading, error: profileError, reload } = useProfile();
@@ -25,10 +26,22 @@ export function HomePage() {
   const brandName = resolveBrandNameFromProfile(profile);
   const tagline = resolveTagline(profile?.tagline);
 
+  const seoDescription = profile?.seoDescription ?? tagline;
+
   useSeo({
     title: `${brandName} · ${tagline}`,
-    description: profile?.seoDescription ?? tagline,
+    description: seoDescription,
     canonicalPath: '/',
+    siteName: brandName,
+    jsonLd: [
+      websiteJsonLd({ name: brandName, description: seoDescription }),
+      personJsonLd({
+        name: brandName,
+        sameAs: collectSameAs(profile?.socialLinks),
+        image: profile?.avatarUrl,
+        description: seoDescription,
+      }),
+    ],
   });
 
   async function loadArticles() {

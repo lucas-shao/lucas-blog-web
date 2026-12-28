@@ -20,6 +20,7 @@ export function AdminLayout() {
     description: '卢卡斯少创作者后台',
     canonicalPath: '/admin/articles',
     noindex: true,
+    jsonLd: null,
   });
 
   return (

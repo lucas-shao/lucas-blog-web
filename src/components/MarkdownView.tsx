@@ -18,6 +18,7 @@ const schema = {
     span: [...(defaultSchema.attributes?.span ?? []), ['className']],
     h2: [...(defaultSchema.attributes?.h2 ?? []), ['id']],
     h3: [...(defaultSchema.attributes?.h3 ?? []), ['id']],
+    img: [...(defaultSchema.attributes?.img ?? []), ['width'], ['height']],
   },
 };
 
@@ -102,11 +103,18 @@ export function MarkdownView({ markdown }: MarkdownViewProps) {
               </a>
             );
           },
-          img: ({ src, alt, title }) => {
+          img: ({ src, alt, title, width, height }) => {
             const safeSrc = sanitizeUrl(typeof src === 'string' ? src : '');
             if (!safeSrc) {
               return null;
             }
+            const parsedWidth = Number(width);
+            const parsedHeight = Number(height);
+            const hasDimensions =
+              Number.isFinite(parsedWidth) &&
+              parsedWidth > 0 &&
+              Number.isFinite(parsedHeight) &&
+              parsedHeight > 0;
             return (
               <figure className="markdown-figure">
                 <img
@@ -114,6 +122,7 @@ export function MarkdownView({ markdown }: MarkdownViewProps) {
                   alt={alt ?? ''}
                   loading="lazy"
                   decoding="async"
+                  {...(hasDimensions ? { width: parsedWidth, height: parsedHeight } : {})}
                   onClick={() => setLightbox({ src: safeSrc, alt: alt ?? '' })}
                   onKeyDown={(event) => {
                     if (event.key === 'Enter') {

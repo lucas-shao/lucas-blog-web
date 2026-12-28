@@ -6,10 +6,12 @@ export function ProjectCard({
   project,
   highlight = false,
   variant = 'card',
+  headingLevel = 'h3',
 }: {
   project: ProjectPublic;
   highlight?: boolean;
   variant?: 'card' | 'plain';
+  headingLevel?: 'h2' | 'h3';
 }) {
   const className = [
     variant === 'plain' ? 'plain-list-item project-plain' : 'card project-card',
@@ -17,16 +19,25 @@ export function ProjectCard({
   ]
     .filter(Boolean)
     .join(' ');
+  const Heading = headingLevel;
 
   return (
     <article id={project.slug} className={className} tabIndex={-1}>
       {variant === 'card' && project.coverUrl ? (
-        <img className="project-cover" src={project.coverUrl} alt="" />
+        <img
+          className="project-cover"
+          src={project.coverUrl}
+          alt={`${project.name} 封面`}
+          width={640}
+          height={180}
+          loading="lazy"
+          decoding="async"
+        />
       ) : null}
       <div className="project-plain-head">
-        <h3>
+        <Heading>
           <Link to={`/showcase#${project.slug}`}>{project.name}</Link>
-        </h3>
+        </Heading>
         <span className="meta">{PROJECT_STATUS_LABEL[project.status]}</span>
       </div>
       <p className="secondary">{project.summary}</p>

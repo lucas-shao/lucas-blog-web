@@ -1,8 +1,13 @@
 import { useEffect } from 'react';
-import { applySeo, type SeoInput } from '../lib/seo';
+import { applySeo, clearArticleMeta, clearJsonLd, type SeoInput } from '../lib/seo';
 
 export function useSeo(input: SeoInput): void {
+  const payload = JSON.stringify(input);
   useEffect(() => {
-    applySeo(input);
-  }, [input]);
+    applySeo(JSON.parse(payload) as SeoInput);
+    return () => {
+      clearJsonLd();
+      clearArticleMeta();
+    };
+  }, [payload]);
 }

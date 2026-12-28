@@ -7,6 +7,7 @@ export function NotFoundPage() {
     description: '页面不存在或已下线',
     canonicalPath: '/404',
     noindex: true,
+    jsonLd: null,
   });
 
   return (

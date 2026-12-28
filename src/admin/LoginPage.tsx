@@ -23,6 +23,7 @@ export function LoginPage() {
     description: '卢卡斯少创作者后台登录',
     canonicalPath: '/admin/login',
     noindex: true,
+    jsonLd: null,
   });
 
   async function initCsrf() {

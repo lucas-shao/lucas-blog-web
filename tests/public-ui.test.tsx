@@ -183,8 +183,11 @@ describe('public UI redesign', () => {
     expect(await screen.findByRole('heading', { name: '从想法到上线' })).toBeInTheDocument();
     const cover = container.querySelector('img.article-cover');
     expect(cover).toHaveAttribute('src', '/uploads/cover.png');
+    expect(cover).toHaveAttribute('alt', '从想法到上线');
     expect(cover).toHaveAttribute('decoding', 'async');
     expect(cover).toHaveAttribute('fetchpriority', 'high');
+    expect(cover).toHaveAttribute('width', '1200');
+    expect(cover).toHaveAttribute('height', '630');
     const bodyImage = container.querySelector('.markdown-figure img');
     expect(bodyImage).toHaveAttribute('src', '/uploads/inline.png');
     expect(bodyImage).toHaveAttribute('loading', 'lazy');

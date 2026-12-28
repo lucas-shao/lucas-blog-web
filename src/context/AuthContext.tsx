@@ -10,7 +10,6 @@ import {
 import { getMe, logout as logoutRequest } from '../api/adminApi';
 import { setUnauthenticatedHandler } from '../api/client';
 import { ApiError, type AdminMe } from '../api/types';
-import { clearAllUnsavedDrafts, rememberAdminTarget } from '../lib/authRedirect';
 
 interface AuthContextValue {
   admin: AdminMe | null;
@@ -47,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       await logoutRequest();
     } finally {
+      const { clearAllUnsavedDrafts } = await import('../lib/authRedirect');
       clearAllUnsavedDrafts();
       setAdmin(null);
     }
@@ -55,11 +55,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     setUnauthenticatedHandler(() => {
       const target = `${window.location.pathname}${window.location.search}${window.location.hash}`;
-      rememberAdminTarget(target);
-      setAdmin(null);
-      if (!window.location.pathname.startsWith('/admin/login')) {
-        window.location.assign(`/admin/login?redirect=${encodeURIComponent(target)}`);
-      }
+      void import('../lib/authRedirect').then(({ rememberAdminTarget }) => {
+        rememberAdminTarget(target);
+        setAdmin(null);
+        if (!window.location.pathname.startsWith('/admin/login')) {
+          window.location.assign(`/admin/login?redirect=${encodeURIComponent(target)}`);
+        }
+      });
     });
     return () => setUnauthenticatedHandler(null);
   }, []);

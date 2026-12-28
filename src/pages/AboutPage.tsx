@@ -6,6 +6,7 @@ import { useProfile } from '../context/ProfileContext';
 import { useSeo } from '../hooks/useSeo';
 import { resolveBrandNameFromProfile } from '../lib/brand';
 import { resolveAboutBody, resolveTagline } from '../lib/profileCopy';
+import { collectSameAs, profilePageJsonLd } from '../lib/seo';
 
 export function AboutPage() {
   const { profile, loading, error, reload } = useProfile();
@@ -16,10 +17,19 @@ export function AboutPage() {
     bio: profile?.bio,
   });
 
+  const seoDescription = profile?.seoDescription ?? tagline;
+
   useSeo({
     title: `关于 | ${brandName}`,
-    description: profile?.seoDescription ?? tagline,
+    description: seoDescription,
     canonicalPath: '/about',
+    siteName: brandName,
+    jsonLd: profilePageJsonLd({
+      name: brandName,
+      description: seoDescription,
+      sameAs: collectSameAs(profile?.socialLinks),
+      image: profile?.avatarUrl,
+    }),
   });
 
   return (
